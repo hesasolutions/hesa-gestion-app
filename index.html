@@ -20,7 +20,23 @@
   #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
   .screen{min-height:100%;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
   .box{width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px;text-align:center}
-  .box img{width:70%;max-width:260px;margin:0 auto 8px}
+  .hlogo{position:relative;width:72%;max-width:280px;aspect-ratio:900/352;margin:0 auto 10px}
+  .hlogo i{position:absolute;inset:0;background:url(logo.png) 0 0/100% 100% no-repeat;opacity:0;animation:hRise .6s cubic-bezier(.2,.8,.2,1) forwards}
+  .hlogo .l-h{clip-path:inset(0 75.6% 30.4% 0)}
+  .hlogo .l-e1{clip-path:inset(0 49.4% 82.4% 25%);animation-name:hSlide;animation-delay:.15s}
+  .hlogo .l-e2{clip-path:inset(24.1% 49.4% 57.4% 25%);animation-name:hSlide;animation-delay:.25s}
+  .hlogo .l-e3{clip-path:inset(48.3% 49.4% 30.4% 25%);animation-name:hSlide;animation-delay:.35s}
+  .hlogo .l-s{clip-path:inset(0 26.7% 30.4% 51.1%);animation-delay:.45s}
+  .hlogo .l-a{clip-path:inset(0 0 30.4% 73.9%);animation-delay:.55s}
+  .hlogo .l-sol{clip-path:inset(76.7% 100% 0 0);opacity:1;animation:hWipe .7s ease-out .85s forwards}
+  .hbar{width:120px;height:3px;border-radius:3px;background:var(--line);margin:8px auto;overflow:hidden;opacity:0;animation:hFade .4s ease 1.2s forwards}
+  .hbar::before{content:"";display:block;width:40%;height:100%;border-radius:3px;background:var(--accent);animation:hBar 1.1s ease-in-out infinite}
+  @keyframes hRise{from{opacity:0;transform:translateY(22%)}to{opacity:1;transform:none}}
+  @keyframes hSlide{from{opacity:0;transform:translateX(-14%)}to{opacity:1;transform:none}}
+  @keyframes hWipe{to{clip-path:inset(76.7% 0 0 0)}}
+  @keyframes hFade{to{opacity:1}}
+  @keyframes hBar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+  @media (prefers-reduced-motion:reduce){.hlogo i{animation:none;opacity:1}.hlogo .l-sol{clip-path:inset(76.7% 0 0 0)}.hbar{animation:none;opacity:1}.hbar::before{animation:none;width:100%}}
   h1{font-size:20px;margin:0;font-weight:600}
   p{margin:0;color:var(--ink2)}
   input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#1B2550;color:var(--ink);font:inherit}
@@ -40,8 +56,8 @@
 <body>
 <div class="screen" id="start">
   <div class="box">
-    <img src="logo.png" alt="Hesa Solutions">
-    <div id="msg"><div class="loader" aria-hidden="true"></div><p>Ouverture…</p></div>
+    <div class="hlogo" role="img" aria-label="Hesa Solutions"><i class="l-h"></i><i class="l-e1"></i><i class="l-e2"></i><i class="l-e3"></i><i class="l-s"></i><i class="l-a"></i><i class="l-sol"></i></div>
+    <div id="msg"><div class="hbar" aria-hidden="true"></div><p>Ouverture…</p></div>
   </div>
 </div>
 <script src="config.js"></script>
@@ -66,13 +82,16 @@
       " return function(){ var a=[].slice.call(arguments); fetch(X,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'adminCall',args:[SID,n].concat(a)}),credentials:'omit',redirect:'follow'}).then(function(r){ return r.text(); }).then(function(t){ var r; try{ r=JSON.parse(t); }catch(e){ r={ok:false,message:'Le service ne répond pas correctement.'}; }"+
       " if(r.ok){ if(ok) ok(r.data); } else { if(r.code==='needs_reauth'){ try{ localStorage.removeItem('hesa-app-session'); }catch(e){} location.href='/'; return; } if(ko) ko({message:r.message||'Erreur'}); } }).catch(function(e){ if(ko) ko({message:'Connexion impossible. Vérifiez internet.'}); }); }; }}); return o; }"+
       " window.google={script:{get run(){ return mk(); }}}; window.__hesaApp=true; window.__hesaAdminApp=true; window.__hesaX=X; })();</scr"+"ipt>"; }
-  function adminPage(s,html){ var h=String(html||""), i=h.indexOf("<head>"); h=i>=0?h.slice(0,i+6)+adminBridge(s.x,s.sid)+h.slice(i+6):adminBridge(s.x,s.sid)+h;
+  function adminPage(s,html){ apres(function(){ adminPage0(s,html); }); }
+  function adminPage0(s,html){ var h=String(html||""), i=h.indexOf("<head>"); h=i>=0?h.slice(0,i+6)+adminBridge(s.x,s.sid)+h.slice(i+6):adminBridge(s.x,s.sid)+h;
     h=h.replace("<head>",'<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#141C3B"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
     document.open(); document.write(h); document.close(); }
-  function tool(v,html){ var h=String(html||""), i=h.indexOf("<head>"); h=i>=0?h.slice(0,i+6)+bridge(v.x)+h.slice(i+6):bridge(v.x)+h;
+  var T0=Date.now(); function apres(f){ var w=Math.max(0,2000-(Date.now()-T0)); if(w) setTimeout(f,w); else f(); }
+  function tool(v,html){ apres(function(){ tool0(v,html); }); }
+  function tool0(v,html){ var h=String(html||""), i=h.indexOf("<head>"); h=i>=0?h.slice(0,i+6)+bridge(v.x)+h.slice(i+6):bridge(v.x)+h;
     h=h.replace("<head>",'<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#141C3B">');
     document.open(); document.write(h); document.close(); }
-  function busy(t){ msg.innerHTML='<div class="loader" aria-hidden="true"></div><p>'+esc(t)+'</p>'; }
+  function busy(t){ var b=msg.querySelector(".hbar"); if(b){ var p=msg.querySelector("p"); if(p){ p.textContent=t; return; } } msg.innerHTML='<div class="hbar" aria-hidden="true"></div><p>'+esc(t)+'</p>'; }
   function fail(t,v){ msg.innerHTML='<h1>Connexion impossible</h1><p>'+esc(t)+'</p><button id="re">Réessayer</button><button class="ghost" id="other">Utiliser un autre lien</button>';
     $("re").onclick=function(){ start(v); }; $("other").onclick=function(){ try{ localStorage.removeItem(KEY); }catch(e){} mail(); }; }
   function sidKey(v){ return "hesa-sid:"+v.u; }
