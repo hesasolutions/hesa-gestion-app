@@ -51,9 +51,89 @@
   @keyframes r{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.loader{animation:none}}
   #install{display:none}
+#sp{--navy:#0E1530;--cyan:#5AD1FF;position:fixed;inset:0;z-index:9;overflow:hidden}
+.sp-door{position:absolute;left:0;right:0;height:50.5%;background:radial-gradient(120% 80% at 50% 100%,#1B2A5C 0%,var(--navy) 60%);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.sp-door.sp-t{top:0;background:radial-gradient(120% 80% at 50% 100%,#1B2A5C 0%,var(--navy) 62%)}.sp-door.sp-b{bottom:0;background:radial-gradient(120% 80% at 50% 0%,#1B2A5C 0%,var(--navy) 62%)}
+#sp.open .sp-door.sp-t{transform:translateY(-101%)}#sp.open .sp-door.sp-b{transform:translateY(101%)}
+.sp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(90,209,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(90,209,255,.07) 1px,transparent 1px),linear-gradient(rgba(90,209,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(90,209,255,.035) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;background-position:center;opacity:0;animation:gIn 1s ease .1s forwards;-webkit-mask:radial-gradient(70% 55% at 50% 50%,#000 30%,transparent 100%);mask:radial-gradient(70% 55% at 50% 50%,#000 30%,transparent 100%)}
+.sp-stage{position:absolute;left:50%;top:38%;width:min(78vw,340px);aspect-ratio:900/352;transform:translate(-50%,-56%)}
+#sp.open{pointer-events:none}#sp.open .sp-grid,#sp.open .sp-bar{opacity:0;transition:opacity .3s}#sp.open .sp-stage{opacity:0;transform:translate(-50%,-56%) scale(1.25);transition:opacity .5s ease,transform .7s ease}
+.sp-gl{position:absolute;background:var(--cyan);box-shadow:0 0 8px var(--cyan);opacity:.9}
+.sp-gh{height:1px;left:-60vw;right:-60vw;transform:scaleX(0);animation:lineX .7s cubic-bezier(.6,0,.2,1) forwards}
+.sp-gv{width:1px;top:-60vh;bottom:-60vh;transform:scaleY(0);animation:lineY .7s cubic-bezier(.6,0,.2,1) forwards}
+.sp-g1{top:0;animation-delay:calc(var(--o,0s) + 1.75s)}.sp-g2{top:69.6%;animation-delay:calc(var(--o,0s) + 1.85s)}.sp-g3{left:0;animation-delay:calc(var(--o,0s) + 1.8s)}.sp-g4{right:0;animation-delay:calc(var(--o,0s) + 1.9s)}
+.sp-gl.sp-fade{animation:lineX .7s cubic-bezier(.6,0,.2,1) calc(var(--o,0s) + 1.75s) forwards,fadeL .6s ease calc(var(--o,0s) + 3.9s) forwards}.sp-gv.sp-fade{animation:lineY .7s cubic-bezier(.6,0,.2,1) calc(var(--o,0s) + 1.8s) forwards,fadeL .6s ease calc(var(--o,0s) + 3.9s) forwards}
+.sp-logo,.sp-ghost{position:absolute;inset:0;background:url(logo.png) 0 0/100% 100% no-repeat}
+.sp-ghost{opacity:0;filter:drop-shadow(0 0 0 transparent);animation:ghost .5s ease calc(var(--o,0s) + 2.25s) forwards;-webkit-mask:url(logo.png) 0 0/100% 100%;mask:url(logo.png) 0 0/100% 100%;background:repeating-linear-gradient(135deg,rgba(90,209,255,.55) 0 2px,transparent 2px 7px)}
+.sp-logo{clip-path:inset(0 100% 0 0);animation:wipe 1.1s cubic-bezier(.65,0,.25,1) calc(var(--o,0s) + 2.55s) forwards}
+.sp-laser{position:absolute;top:-10%;bottom:-10%;width:3px;left:0;background:linear-gradient(transparent,#fff 20%,#fff 80%,transparent);box-shadow:0 0 14px 4px var(--cyan),0 0 40px 10px rgba(90,209,255,.45);opacity:0;animation:laser 1.1s cubic-bezier(.65,0,.25,1) calc(var(--o,0s) + 2.55s) forwards}
+.sp-shine{position:absolute;inset:0;-webkit-mask:url(logo.png) 0 0/100% 100%;mask:url(logo.png) 0 0/100% 100%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 160% 0/250% 100% no-repeat;animation:shine .9s ease-in-out calc(var(--o,0s) + 3.8s) forwards}
+.sp-dim{position:absolute;left:0;right:0;top:calc(100% + 18px);height:14px;opacity:0;animation:fadeIn .4s ease calc(var(--o,0s) + 3.4s) forwards}
+.sp-dim:before{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid rgba(90,209,255,.8)}
+.sp-dim:after{content:"";position:absolute;left:0;right:0;top:0;height:13px;border-left:1px solid rgba(90,209,255,.8);border-right:1px solid rgba(90,209,255,.8)}
+.sp-dim span{position:absolute;left:50%;top:-4px;transform:translateX(-50%);background:var(--navy);padding:0 8px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--cyan)}
+.sp-tag{position:absolute;left:-30px;right:-30px;white-space:nowrap;top:calc(100% + 54px);text-align:center;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.38em;color:rgba(255,255,255,.75);opacity:0;animation:tagIn .8s ease calc(var(--o,0s) + 3.55s) forwards}
+.sp-coords{position:absolute;font:500 9px ui-monospace,monospace;color:rgba(90,209,255,.7);letter-spacing:.12em;opacity:0;animation:fadeIn .4s ease calc(var(--o,0s) + 2.4s) forwards,fadeL .5s ease calc(var(--o,0s) + 3.9s) forwards}
+.sp-c1{left:-4px;top:-18px}.sp-c2{right:-4px;top:calc(69.6% + 6px);text-align:right}
+.sp-bar{position:absolute;left:50%;bottom:7%;width:120px;height:2px;transform:translateX(-50%);background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;opacity:0;animation:fadeIn .4s ease calc(var(--o,0s) + 3.9s) forwards}
+.sp-bar:before{content:"";position:absolute;inset:0;width:40%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:bar 1.1s ease-in-out infinite}
+
+.sp-files{position:absolute;inset:0;pointer-events:none}
+.sp-doc{position:absolute;left:0;top:0;width:34px;height:44px;border-radius:5px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35);will-change:transform,opacity;opacity:0}
+.sp-doc:before{content:"";position:absolute;left:6px;right:6px;top:16px;height:2px;background:#D5DAE6;box-shadow:0 6px 0 #D5DAE6,0 12px 0 #D5DAE6,0 18px 0 #E4E7F0}
+.sp-doc i{position:absolute;left:4px;top:4px;font:800 7px Inter,system-ui,sans-serif;font-style:normal;padding:1px 3px;border-radius:2px;color:#fff}
+.sp-doc:after{content:"";position:absolute;right:0;top:0;border-width:0 9px 9px 0;border-style:solid;border-color:transparent #0E1530 #C9D0DE transparent;border-radius:0 5px 0 0}
+.sp-folders{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:flex;gap:14px;opacity:0;animation:fadeIn .5s ease .9s forwards}
+.sp-fold{width:70px;height:54px;position:relative;border-radius:4px 8px 8px 8px;background:linear-gradient(180deg,rgba(90,209,255,.22),rgba(90,209,255,.08));border:1px solid rgba(90,209,255,.55);box-shadow:0 0 18px rgba(90,209,255,.15) inset}
+.sp-fold:before{content:"";position:absolute;left:-1px;top:-9px;width:30px;height:9px;border-radius:4px 4px 0 0;background:rgba(90,209,255,.3);border:1px solid rgba(90,209,255,.55);border-bottom:0}
+.sp-fold b{position:absolute;left:0;right:0;bottom:-18px;text-align:center;font:600 8.5px ui-monospace,monospace;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.sp-fold span{position:absolute;right:6px;top:5px;font:700 10px ui-monospace,monospace;color:var(--cyan)}
+.sp-fold.sp-pop{animation:pop .25s ease}
+@keyframes pop{50%{transform:scale(1.08);box-shadow:0 0 26px rgba(90,209,255,.5)}}
+#sp.open .sp-folders,#sp.open .sp-files,#sp.open .sp-grid,#sp.open .sp-bar{visibility:hidden}
+@keyframes gIn{to{opacity:1}}@keyframes lineX{to{transform:scaleX(1)}}@keyframes lineY{to{transform:scaleY(1)}}@keyframes fadeL{to{opacity:0}}@keyframes fadeIn{to{opacity:1}}
+@keyframes ghost{to{opacity:1}}@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes laser{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes shine{to{background-position:-60% 0}}@keyframes tagIn{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.38em}}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+
+#sp.court{--o:-1.45s}#sp.court .sp-files,#sp.court .sp-folders{display:none}#sp.blanc{opacity:0;transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){#sp *{animation-duration:.01s!important;animation-delay:0s!important}}
+
 </style>
 </head>
 <body>
+<div id="sp" role="img" aria-label="Hesa Solutions"><div class="sp-door sp-t"></div><div class="sp-door sp-b"></div><div class="sp-grid"></div>
+<div class="sp-stage"><div class="sp-gl sp-gh sp-g1 sp-fade"></div><div class="sp-gl sp-gh sp-g2 sp-fade"></div><div class="sp-gl sp-gv sp-g3 sp-fade"></div><div class="sp-gl sp-gv sp-g4 sp-fade"></div>
+<span class="sp-coords sp-c1">X 0.00 · Y 0.00</span><span class="sp-coords sp-c2">900 × 352</span>
+<div class="sp-ghost"></div><div class="sp-logo"></div><div class="sp-laser"></div><div class="sp-shine"></div>
+<div class="sp-dim"><span>HESA GESTION</span></div><div class="sp-tag">CHANTIERS · CHIFFRES · DOCUMENTS</div></div><div class="sp-files" id="spfiles"></div><div class="sp-folders" id="folders"><div class="sp-fold"><span>0</span><b>FACTURES</b></div><div class="sp-fold"><span>0</span><b>CONTRATS</b></div><div class="sp-fold"><span>0</span><b>PHOTOS</b></div><div class="sp-fold"><span>0</span><b>BANQUE</b></div></div><div class="sp-bar"></div></div>
+
+<script>
+var SP={done:false,q:null,court:false};
+(function(){ var j=new Date().toISOString().slice(0,10); try{ SP.court=localStorage.getItem("hesa-sp")===j; localStorage.setItem("hesa-sp",j); }catch(e){} if(SP.court) document.getElementById("sp").classList.add("court"); })();
+function spFin(){ var sp=document.getElementById("sp"); if(!sp||SP.done) return; SP.done=true; if(SP.q){ var f=SP.q; SP.q=null; sp.classList.add("blanc"); setTimeout(f,230); } else { sp.classList.add("open"); setTimeout(function(){ sp.style.display="none"; },1000); } }
+
+(function(){ var sp=document.getElementById("sp"), box=document.getElementById("spfiles"), F=[].slice.call(document.querySelectorAll(".sp-fold"));
+  if(SP.court){ setTimeout(spFin,2300); return; } if(matchMedia("(prefers-reduced-motion:reduce)").matches){ setTimeout(spFin,800); return; }
+  var T=[["PDF","#D92D20",0],["PDF","#D92D20",0],["XLS","#0F6E55",3],["DOC","#3346D3",1],["IMG","#7C3AED",2],["PDF","#D92D20",0],["DWG","#0E7490",1],["JPG","#7C3AED",2],["CSV","#0F6E55",3],["PDF","#D92D20",1]];
+  var W=innerWidth, H=innerHeight, cx=W/2, cy=H*0.40, N=30, n=0;
+  for(var i=0;i<N;i++){ (function(i){ var t=T[i%T.length], d=document.createElement("div"); d.className="sp-doc"; d.innerHTML='<i style="background:'+t[1]+'">'+t[0]+'</i>'; box.appendChild(d);
+    var a=Math.random()*Math.PI*2, r=Math.min(W,H)*(0.28+Math.random()*0.42), ex=cx+Math.cos(a)*r-17, ey=cy+Math.sin(a)*r*0.9-22, rot=(Math.random()*120-60);
+    var fr=F[t[2]].getBoundingClientRect(), k=Math.floor(i/4), tx=fr.left+fr.width/2-17, ty=fr.top+8-22-Math.min(k,6)*1.5;
+    var delay=250+Math.random()*160, back=1450+i*28;
+    var an=d.animate([{transform:"translate("+(cx-17)+"px,"+(cy-22)+"px) scale(.2) rotate(0deg)",opacity:0},
+      {transform:"translate("+ex+"px,"+ey+"px) scale(1) rotate("+rot+"deg)",opacity:1,offset:.32},
+      {transform:"translate("+(ex+(Math.random()*20-10))+"px,"+(ey+12)+"px) scale(1) rotate("+(rot*1.15)+"deg)",opacity:1,offset:.55},
+      {transform:"translate("+tx+"px,"+ty+"px) scale(.55) rotate(0deg)",opacity:1,offset:.92},
+      {transform:"translate("+tx+"px,"+(ty+14)+"px) scale(.4) rotate(0deg)",opacity:0}],{duration:back+700-delay,delay:delay,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"});
+    an.onfinish=function(){ var f=F[t[2]], s=f.querySelector("span"); s.textContent=(+s.textContent)+1; f.classList.remove("sp-pop"); void f.offsetWidth; f.classList.add("sp-pop"); d.remove(); };
+  })(i); }
+  setTimeout(spFin,4700);
+})();
+
+</script>
 <div class="screen" id="start">
   <div class="box">
     <div class="hlogo" role="img" aria-label="Hesa Solutions"><i class="l-h"></i><i class="l-e1"></i><i class="l-e2"></i><i class="l-e3"></i><i class="l-s"></i><i class="l-a"></i><i class="l-sol"></i></div>
@@ -86,7 +166,7 @@
   function adminPage0(s,html){ var h=String(html||""), i=h.indexOf("<head>"); h=i>=0?h.slice(0,i+6)+adminBridge(s.x,s.sid)+h.slice(i+6):adminBridge(s.x,s.sid)+h;
     h=h.replace("<head>",'<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#141C3B"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
     document.open(); document.write(h); document.close(); }
-  var T0=Date.now(); function apres(f){ var w=Math.max(0,2000-(Date.now()-T0)); if(w) setTimeout(f,w); else f(); }
+  function apres(f){ if(SP.done) f(); else SP.q=f; }
   function tool(v,html){ apres(function(){ tool0(v,html); }); }
   function tool0(v,html){ var h=String(html||""), i=h.indexOf("<head>"); h=i>=0?h.slice(0,i+6)+bridge(v.x)+h.slice(i+6):bridge(v.x)+h;
     h=h.replace("<head>",'<head><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#141C3B">');
