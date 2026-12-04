@@ -112,7 +112,6 @@
 
 <script>
 var SP={done:false,q:null,court:false};
-(function(){ var j=new Date().toISOString().slice(0,10); try{ SP.court=localStorage.getItem("hesa-sp")===j; localStorage.setItem("hesa-sp",j); }catch(e){} if(SP.court) document.getElementById("sp").classList.add("court"); })();
 function spFin(){ var sp=document.getElementById("sp"); if(!sp||SP.done) return; SP.done=true; if(SP.q){ var f=SP.q; SP.q=null; sp.classList.add("blanc"); setTimeout(f,230); } else { sp.classList.add("open"); setTimeout(function(){ sp.style.display="none"; },1000); } }
 
 (function(){ var sp=document.getElementById("sp"), box=document.getElementById("spfiles"), F=[].slice.call(document.querySelectorAll(".sp-fold"));
